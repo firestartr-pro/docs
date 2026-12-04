@@ -701,6 +701,16 @@
       ]
     },
     {
+      "name": "ovh-dns-records",
+      "version": "0.1.0",
+      "files": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/tfm/ovh-dns-records/README.md"
+        }
+      ]
+    },
+    {
       "name": "ovh-mks",
       "version": "0.3.0",
       "files": [
