@@ -22,7 +22,7 @@
     },
     {
       "name": "aws-cloudfront-delivery",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "files": [
         {
           "name": "README.md",
