@@ -1,5 +1,10 @@
 [
   {
+    "version": "4.2.2",
+    "date": "2026-12-11T13:45:59Z",
+    "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/features/terraform-infra/4.2.2/schema.json"
+  },
+  {
     "version": "4.2.1",
     "date": "2026-11-10T10:47:25Z",
     "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/features/terraform-infra/4.2.1/schema.json"

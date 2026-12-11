@@ -213,5 +213,5 @@
     }
   ],
   "description": "This feature contains GitHub Actions workflows and supporting scripts to automate the planning and application of Terraform infrastructure changes across multiple accounts, environments, and modules.",
-  "version": "4.2.1"
+  "version": "4.2.2"
 }

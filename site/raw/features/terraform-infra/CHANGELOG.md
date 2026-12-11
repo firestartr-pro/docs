@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.2](https://github.com/prefapp/features/compare/terraform-infra-v4.2.1...terraform-infra-v4.2.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **terraform-infra:** make sed scripts and root tests work on macOS ([#1504](https://github.com/prefapp/features/issues/1504)) ([fc753f8](https://github.com/prefapp/features/commit/fc753f87d9952d8b07515b28a300d1b641486b85))
+
 ## [4.2.1](https://github.com/prefapp/features/compare/terraform-infra-v4.2.0...terraform-infra-v4.2.1) (2026-11-10)
 
 
