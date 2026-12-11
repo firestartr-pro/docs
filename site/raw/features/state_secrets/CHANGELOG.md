@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/prefapp/features/compare/state_secrets-v1.2.0...state_secrets-v1.3.0) (2026-12-11)
+
+
+### Features
+
+* **claims_repo:** move hydration PR auto-merge decisions to the state repos ([#1450](https://github.com/prefapp/features/issues/1450)) ([1a11a7b](https://github.com/prefapp/features/commit/1a11a7bfc134b46eca6b3ab4384e2e64274b4c12))
+
 ## [1.2.0](https://github.com/prefapp/features/compare/state_secrets-v1.1.0...state_secrets-v1.2.0) (2026-08-31)
 
 
