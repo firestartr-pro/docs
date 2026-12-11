@@ -96,11 +96,6 @@
       "user_managed": false
     },
     {
-      "src": "scripts/build-versions-index.js",
-      "dest": "scripts/build-versions-index.js",
-      "user_managed": false
-    },
-    {
       "src": "generic-fixtures/claim.yaml",
       "dest": "generic-fixtures/claim.yaml",
       "user_managed": false
@@ -142,5 +137,5 @@
     }
   ],
   "description": "This feature provides the initial setup for the Firestartr features monorepo, your organization's private registry of reusable, Mustache-templated Firestartr features.",
-  "version": "2.2.0"
+  "version": "2.2.1"
 }

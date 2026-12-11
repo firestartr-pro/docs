@@ -254,7 +254,7 @@ contradict — a `$default` declared for an arg keeps it optional, and an entry 
 was removed is dropped. Running it twice produces identical output. The result is kept in
 sync by the `pr_verify` workflow.
 
-Schema promotion is opt-in: the **Promote Schemas to Docs Repo** workflow is only installed when `disable_promote_schemas` is set to `false`. When enabled, on every feature release it promotes the generated schemas to the objective docs repository `{{| DOCS_ORG |}}/{{| DOCS_REPO_NAME |}}` (defaults: `firestartr-pro/docs`). For each feature and version it writes:
+Schema promotion is opt-in: the **Promote Schemas to Docs Repo** workflow and the `scripts/build-versions-index.js` script it calls are only installed when `disable_promote_schemas` is set to `false`. When enabled, on every feature release it promotes the generated schemas to the objective docs repository `{{| DOCS_ORG |}}/{{| DOCS_REPO_NAME |}}` (defaults: `firestartr-pro/docs`). For each feature and version it writes:
 
 - `site/raw/features/<feature>/<version>/schema.json`
 - an updated `site/raw/features/versions.json`
@@ -263,7 +263,7 @@ Schema promotion is opt-in: the **Promote Schemas to Docs Repo** workflow is onl
 
 - `docs_org`: the GitHub organization that owns the docs repository (default: `firestartr-pro`).
 - `docs_repo_name`: the repository that receives the generated feature schemas (default: `docs`).
-- `disable_promote_schemas`: whether to skip the schema promotion workflow (default: `true`). Set it to `false` to install it.
+- `disable_promote_schemas`: whether to skip the schema promotion workflow and its `scripts/build-versions-index.js` helper (default: `true`). Set it to `false` to install them.
 
 The workflow authenticates with a GitHub App that has write access to the docs repository. Configure it in the repository settings with the `FIRESTARTER_DOCS_APP_ID` variable and the `FIRESTARTR_DOCS_APP_PEM_FILE` secret.
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.2.1](https://github.com/prefapp/features/compare/features_repo-v2.2.0...features_repo-v2.2.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **features_repo:** guard build-versions-index.js with disable_promote_schemas ([#1501](https://github.com/prefapp/features/issues/1501)) ([452aca4](https://github.com/prefapp/features/commit/452aca4a362953fcebc533b2470b4e975e320b87))
+* **features_repo:** skip deleted package folders in PR verify ([#1474](https://github.com/prefapp/features/issues/1474)) ([bf402c2](https://github.com/prefapp/features/commit/bf402c206417db730af31d31c6b3ad258e84ac86))
+* **terraform-infra:** make sed scripts and root tests work on macOS ([#1504](https://github.com/prefapp/features/issues/1504)) ([fc753f8](https://github.com/prefapp/features/commit/fc753f87d9952d8b07515b28a300d1b641486b85))
+
 ## [2.2.0](https://github.com/prefapp/features/compare/features_repo-v2.1.2...features_repo-v2.2.0) (2026-11-24)
 
 
