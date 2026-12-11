@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.1](https://github.com/prefapp/features/compare/charts_repo-v3.0.0...charts_repo-v3.0.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **charts_repo:** pass explicit credentials to auth-oci for generic OCI registries ([#1516](https://github.com/prefapp/features/issues/1516)) ([9a872ba](https://github.com/prefapp/features/commit/9a872baa2288ffebe512ff718de18a6f36bae1ad))
+* Updated feature tests to use claims instead of CRs ([#1363](https://github.com/prefapp/features/issues/1363)) ([e0654a8](https://github.com/prefapp/features/commit/e0654a82aae3d3807ce04696fe228ca9c7bd0bb1))
+
 ## [3.0.0](https://github.com/prefapp/features/compare/charts_repo-v2.2.0...charts_repo-v3.0.0) (2026-11-05)
 
 

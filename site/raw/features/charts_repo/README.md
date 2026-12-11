@@ -32,7 +32,7 @@ Builds and publishes a Helm chart as either a release or snapshot artifact.
   1. Checks out the charts repository and recursively updates dependencies using `helm dep up`.
   2. When publishing to OCI, resolves the target registry and base path.
   3. For registries configured through `.firestartr`, retrieves a token from a GitHub App and loads the shared registry metadata.
-  4. For `ghcr.io`, logs in directly with the workflow token (or optional explicit registry credentials) and does not require `.firestartr`.
+  4. For `ghcr.io`, logs in directly with the workflow token (or optional explicit registry credentials).
   5. Packages the chart, determines its name and version, then uploads it to **(a)** an OCI registry or **(b)** GitHub Pages, based on the `HELM_CHARTS_PUBLICATION_TYPE` variable.
   6. When publishing to GitHub Pages, indexes the Helm repo and pushes to the configured branch and path.
 
@@ -49,12 +49,12 @@ The following repository variables and secrets must be configured for artifact g
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `HELM_CHARTS_PUBLICATION_TYPE` | **Yes** | Publication target: `oci` or `github_pages` (case-insensitive) |
-| `DOCKER_REGISTRY_RELEASES` | For OCI | Registry for releases (e.g., `ghcr.io` or `myregistry.azurecr.io`) |
-| `DOCKER_REGISTRY_SNAPSHOTS` | For OCI | Registry for snapshots (can be same as releases) |
+| `DOCKER_REGISTRY_RELEASES` | oci | Registry for releases (e.g., `ghcr.io` or `myregistry.azurecr.io`) |
+| `DOCKER_REGISTRY_SNAPSHOTS` | oci | Registry for snapshots (can be same as releases) |
 | `HELM_CHARTS_ENABLE_OCI_ROLLING_MAJOR_TAGS` | Optional | Set to `true` to publish/update OCI rolling major tags such as `v1` for releases. Disabled by default. |
-| `FS_STATE_APP_ID` | For non-ghcr OCI | GitHub App ID for accessing `.firestartr` registry metadata |
-| `DOCKER_REGISTRY_RELEASES_USERNAME` | Optional | Registry username for releases (default: `github.actor`) |
-| `DOCKER_REGISTRY_SNAPSHOTS_USERNAME` | Optional | Registry username for snapshots (default: `github.actor`) |
+| `FS_STATE_APP_ID` | oci | GitHub App ID for accessing `.firestartr` registry metadata |
+| `DOCKER_REGISTRY_RELEASES_USERNAME` | Optional | Releases registry username used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `ghcr.io` defaults to `github.actor` |
+| `DOCKER_REGISTRY_SNAPSHOTS_USERNAME` | Optional | Snapshots registry username used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `ghcr.io` defaults to `github.actor` |
 | `AZURE_CLIENT_ID` | Optional | Azure service principal for ACR authentication |
 | `AZURE_TENANT_ID` | Optional | Azure tenant ID |
 | `AZURE_SUBSCRIPTION_ID` | Optional | Azure subscription ID |
@@ -65,9 +65,9 @@ The following repository variables and secrets must be configured for artifact g
 
 | Secret | Required | Description |
 |--------|----------|-------------|
-| `FS_STATE_PEM_FILE` | For non-ghcr OCI | GitHub App private key for `.firestartr` access |
-| `DOCKER_REGISTRY_RELEASES_PASSWORD` | Optional | Registry password for releases (default: `GITHUB_TOKEN`) |
-| `DOCKER_REGISTRY_SNAPSHOTS_PASSWORD` | Optional | Registry password for snapshots (default: `GITHUB_TOKEN`) |
+| `FS_STATE_PEM_FILE` | oci | GitHub App private key for `.firestartr` access |
+| `DOCKER_REGISTRY_RELEASES_PASSWORD` | Optional | Releases registry password used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `ghcr.io` defaults to `GITHUB_TOKEN` |
+| `DOCKER_REGISTRY_SNAPSHOTS_PASSWORD` | Optional | Snapshots registry password used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `ghcr.io` defaults to `GITHUB_TOKEN` |
 
 ### Configuration Scenarios
 
@@ -95,7 +95,33 @@ AZURE_CLIENT_ID=<sp-client-id>
 AZURE_TENANT_ID=<tenant-id>
 AZURE_SUBSCRIPTION_ID=<subscription-id>
 ```
+Secrets: `FS_STATE_PEM_FILE`
+
+**For a generic registry such as Harbor (via `.firestartr`):**
+```
+HELM_CHARTS_PUBLICATION_TYPE=oci
+DOCKER_REGISTRY_RELEASES=harbor.example.com
+DOCKER_REGISTRY_SNAPSHOTS=harbor.example.com
+FS_STATE_APP_ID=<github-app-id>
+DOCKER_REGISTRY_RELEASES_USERNAME=<registry-username>
+DOCKER_REGISTRY_SNAPSHOTS_USERNAME=<registry-username>
+```
 Secrets: `FS_STATE_PEM_FILE`, `DOCKER_REGISTRY_RELEASES_PASSWORD`, `DOCKER_REGISTRY_SNAPSHOTS_PASSWORD`
+
+The registry must be declared in `.firestartr/docker_registries` with `auth_strategy: generic`:
+```yaml
+name: harbor
+registry: harbor.example.com
+image_types:
+  - snapshots
+  - releases
+default: true
+auth_strategy: generic
+base_paths:
+  services: "services"
+  charts: "charts"
+```
+The username variables and password secrets are passed to `auth-oci`, which only uses them for credential-based strategies (`generic`, `dockerhub`, `ghcr`) and ignores them for OIDC ones. For non-`ghcr.io` registries there is no fallback to `github.actor` / `GITHUB_TOKEN`, so the GitHub token is never sent to a third-party registry.
 
 ---
 
