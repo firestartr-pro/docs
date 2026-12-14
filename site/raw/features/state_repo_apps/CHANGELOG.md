@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.1.0](https://github.com/prefapp/features/compare/state_repo_apps-v4.0.0...state_repo_apps-v4.1.0) (2026-12-11)
+
+
+### Features
+
+* **`state_repo_apps`:** add support for reactive label hydration ([#1475](https://github.com/prefapp/features/issues/1475)) ([a201ade](https://github.com/prefapp/features/commit/a201ade8378f1e69547008b9c557db82f8c5c0f7))
+
+
+### Bug Fixes
+
+* Updated feature tests to use claims instead of CRs ([#1363](https://github.com/prefapp/features/issues/1363)) ([e0654a8](https://github.com/prefapp/features/commit/e0654a82aae3d3807ce04696fe228ca9c7bd0bb1))
+
 ## [4.0.0](https://github.com/prefapp/features/compare/state_repo_apps-v3.10.0...state_repo_apps-v4.0.0) (2026-11-05)
 
 

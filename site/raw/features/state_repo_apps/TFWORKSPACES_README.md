@@ -11,6 +11,8 @@ This GitHub Actions workflow lets you update your GitOps repo (watched by ArgoCD
 ### 🤖 Automatic Deployment (Auto-generate Deployments)
 This workflow automatically creates a deployment pull-request when changes are merged to the default branch in this repository. It scans for changes in `tfworkspaces/**` and automatically launches the deployment generation workflow if changes are detected.
 
+The workflow can also hydrate a pull request before merge: add the **`hydrate-pr`** label to a PR targeting the default branch, and every push to that PR re-hydrates its changed TFWorkspace claims from the PR head ref. Preview deployment pull requests are titled `[PR #N] ...`, ignore `AUTO_MERGE`, and must be merged explicitly.
+
 **Permissions**:
 - `contents: write`: Needed to clone the repository.
 - `actions: write`: Needed to execute the other workflows in the repository.

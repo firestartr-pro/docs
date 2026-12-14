@@ -226,7 +226,7 @@
     },
     {
       "name": "state_repo_apps",
-      "version": "4.0.0",
+      "version": "4.1.0",
       "files": [
         {
           "name": "README.md",

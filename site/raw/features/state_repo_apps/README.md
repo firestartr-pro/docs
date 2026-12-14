@@ -61,7 +61,32 @@ This branch shouldn't be edited manually unless necessary; however, all changes 
 - **Generate Secrets Deployment** (`generate-deployment-secrets.yml`): Manually deploy secrets
 
 ### Automatic Deployments
-- **Auto-generate Deployments** (`auto-generate-deployments.yml`): Automatically create deployments pull-requests when changes are merged to the main branch, for all deployments affected by the changes.
+- **Auto-generate Deployments** (`auto-generate-deployments.yml`): Automatically create deployments pull-requests when changes are merged to the main branch, for all deployments affected by the changes. It also previews pull requests labeled with `hydrate-pr`.
+
+#### Preview Hydration on Pull Requests
+
+Pre-merge branches can hydrate their changed deployments without going through the Actions tab manually:
+
+1. Open a pull request targeting the default branch that changes files under `kubernetes/`, `secrets/`, or `tfworkspaces/`.
+2. Add the **`hydrate-pr`** label.
+3. Wait for the **Auto-generate deployments** workflow to dispatch the relevant deployment generators.
+
+The label behaves as a persistent opt-in while the pull request is open:
+
+- Adding the label hydrates the coordinates changed by the pull request.
+- Every new push re-hydrates them.
+- Reopening the pull request re-hydrates them.
+- Removing the label stops future automatic previews.
+
+Preview hydration uses the pull request head ref as the values source, but runs the workflow definitions from the default branch. The dispatcher uses `pull_request_target`, so changes to workflow files on the PR branch are never executed. Only pull requests from branches in the same repository are eligible; forks are ignored because they cannot access the required GitHub App secrets.
+
+> [!IMPORTANT]
+> Preview hydration PRs always ignore the `AUTO_MERGE` control file. They must be reviewed and merged explicitly, even when the deployment directory contains an `AUTO_MERGE` file.
+
+Generated deployment pull requests originating from a preview are titled with a `[PR #N]` prefix so they can be traced back to the source pull request.
+
+> [!NOTE]
+> Preview and post-merge hydration share the same deployment pull-request branches. Hydrating the same coordinate again replaces the previous deployment pull request for that coordinate; the most recent hydration wins. All deployment writers, including image-update dispatches, use a concurrency group per writer family so a branch cannot be replaced between pull-request creation and auto-merge. A single image dispatch can contain several coordinates, so the group covers the whole Kubernetes or TFWorkspaces family rather than just the first image. `queue: max` keeps pending image updates in order (up to 100) instead of letting a later update replace an earlier one. Unrelated coordinates in the same family run one at a time.
 
 ### Delete Deployments
 - **Delete Kubernetes Deployment** (`delete-deployment-kubernetes.yml`) - Create deletion PR for Kubernetes workloads
@@ -93,9 +118,10 @@ For detailed information on each deployment type:
 
 1. **Configure your workload** - Add configuration files to `kubernetes/`, `tfworkspaces/`, or `secrets/` directories, following the expected structure seen above.
 2. **Create a pull request** to the default branch - The PR will be validated automatically.
-3. **Merge to main** - Once approved, merge your changes. This will trigger the hydration workflows.
-4. **Deploy manually** - Run the appropriate "Generate deployment" workflow from the Actions tab to create a PR to the `deployment` branch with the rendered manifests.
-5. **Monitor ArgoCD** - ArgoCD will detect changes in the `deployment` branch and apply them to the cluster.
+3. **Preview optionally** - Add the `hydrate-pr` label to hydrate the modified coordinates from the PR branch before merging.
+4. **Merge to main** - Once approved, merge your changes. Post-merge hydration then refreshes the deployment manifests.
+5. **Review the deployment PR** - Merge the generated PR against the `deployment` branch, or let `AUTO_MERGE` do it for post-merge hydration.
+6. **Monitor ArgoCD** - ArgoCD will detect changes in the `deployment` branch and apply them to the cluster.
 
 Additionally, within your organization, a `.firestartr` repository should exist (if it doesn't, contact platform team). This repository contains various configuration files that need to be set up for the deployment process to work correctly. You can read more about it in the [Firestartr documentation](https://docs.firestartr.dev/docs/The-dot-firestartr-repository/).
 
@@ -109,6 +135,8 @@ This is done through the `dispatch-image-<type>.yaml` workflows, which listen fo
 
 ### Auto-Merge Deployment PRs
 This feature can be optionally combined with automatic merging of the generated deployment pull-requests, by adding an empty **`AUTO_MERGE`** file to the deployment directory (e.g., `kubernetes/my-platform/my-tenant/my-environment/AUTO_MERGE`), in the **repository default branch**.
+
+`AUTO_MERGE` only applies to post-merge hydration. Deployment pull requests generated from a `hydrate-pr` preview are never auto-merged.
 
 ## Configuration
 

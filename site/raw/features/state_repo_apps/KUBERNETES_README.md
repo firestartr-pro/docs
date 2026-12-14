@@ -112,6 +112,8 @@ This workflow is triggered manually, normally after merging a pull request with 
 ### 🤖 Automatic Deployment (Auto-generate Deployments)
 This workflow automatically creates a deployment pull-request when changes are merged to the main branch in this repository. It scans for changes in `kubernetes/**` and automatically launches the deployment generation workflow if changes are detected.
 
+The workflow can also hydrate a pull request before merge: add the **`hydrate-pr`** label to a PR targeting the default branch, and every push to that PR re-hydrates its changed Kubernetes coordinates from the PR head ref. Preview deployment pull requests are titled `[PR #N] ...`, ignore `AUTO_MERGE`, and must be merged explicitly.
+
 **Permissions**:
 - `contents: write`: Needed to clone the repository.
 - `actions: write`: Needed to execute the other workflows in the repository.

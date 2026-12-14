@@ -120,5 +120,5 @@
     }
   ],
   "description": "The `state_repo_apps` feature installs GitHub Actions workflows that manage an application state repository, enabling three types of deployments:",
-  "version": "4.0.0"
+  "version": "4.1.0"
 }
