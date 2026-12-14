@@ -1,5 +1,10 @@
 [
   {
+    "version": "2.0.1",
+    "date": "2026-12-14T08:50:48Z",
+    "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/features/catalog_repo/2.0.1/schema.json"
+  },
+  {
     "version": "2.0.0",
     "date": "2026-10-05T15:44:09Z",
     "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/features/catalog_repo/2.0.0/schema.json"

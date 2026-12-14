@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.1](https://github.com/prefapp/features/compare/catalog_repo-v2.0.0...catalog_repo-v2.0.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* add --no-audit to npx firestartr calls ([#1300](https://github.com/prefapp/features/issues/1300)) ([62b6620](https://github.com/prefapp/features/commit/62b6620c4da154d1ae184d5ec503975a6bf72543))
+* Updated feature tests to use claims instead of CRs ([#1363](https://github.com/prefapp/features/issues/1363)) ([e0654a8](https://github.com/prefapp/features/commit/e0654a82aae3d3807ce04696fe228ca9c7bd0bb1))
+
 ## [2.0.0](https://github.com/prefapp/features/compare/catalog_repo-v1.7.0...catalog_repo-v2.0.0) (2026-10-05)
 
 
