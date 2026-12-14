@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.1.0](https://github.com/prefapp/features/compare/build_and_dispatch_docker_images-v7.0.0...build_and_dispatch_docker_images-v7.1.0) (2026-12-14)
+
+
+### Features
+
+* **features_repo:** add `yaml-safe-ref` and `build-images-vars` formats ([#1488](https://github.com/prefapp/features/issues/1488)) ([aa5e823](https://github.com/prefapp/features/commit/aa5e823211245108ab7f1d2805beb1053742e0fa))
+
 ## [7.0.0](https://github.com/prefapp/features/compare/build_and_dispatch_docker_images-v6.1.0...build_and_dispatch_docker_images-v7.0.0) (2026-11-20)
 
 

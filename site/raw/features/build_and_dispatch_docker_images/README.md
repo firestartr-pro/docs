@@ -82,7 +82,9 @@ Configuration variables (both optional):
 
 ### Runtime interpolation
 
-Runtime interpolation is only available with `workflows_repo_ref` values other than `v3`. With exactly `v3`, the legacy build call is used instead: values from `build_images_vars` are passed as additional Docker build arguments, values from `build_images_secrets` are mounted into every flavor, and `{{ }}` expressions in the config file are not evaluated.
+Runtime interpolation is only available with `workflows_repo_ref` from `v4`. See [prefapp/firestartr-workflows#CHANGELOG](https://github.com/prefapp/firestarter-workflows/blob/main/CHANGELOG.md) for more details.
+
+*In previous versions, the legacy build call is used instead: values from `build_images_vars` are passed as additional Docker build arguments, values from `build_images_secrets` are mounted into every flavor, and `{{ }}` expressions in the config file are not evaluated.*
 
 `.github/build_images.yaml` is not a GitHub workflow: GitHub does not evaluate expressions in it. The `build_images` Python workflow resolves `env.*`, `build_images_vars.*` and `build_images_secrets.*` expressions using `{{ }}` syntax before validating the configuration. `env.*` reads the environment of the runner step executing Dagger; `build_images_vars.*` reads every value passed to the build through the `vars` input (including the `build_images_vars` feature argument); `build_images_secrets.*` reads values passed through the `secrets` input. Interpolation works in string values throughout the flavor configuration, including `build_args`, `extra_tags`, and `registry.repository`, for snapshots, pre-releases (the `snapshots` section), and releases.
 
