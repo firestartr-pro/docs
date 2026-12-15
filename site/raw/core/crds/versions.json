@@ -1,5 +1,10 @@
 [
   {
+    "version": "v3.3.2",
+    "date": "2026-12-15T16:57:57Z",
+    "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/core/crds/v3.3.2/index.yaml"
+  },
+  {
     "version": "v3.3.1",
     "date": "2026-12-15T09:45:11Z",
     "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/core/crds/v3.3.1/index.yaml"
