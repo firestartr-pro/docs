@@ -759,6 +759,16 @@
           "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/tfm/ovh-postgresql/README.md"
         }
       ]
+    },
+    {
+      "name": "uptimerobot",
+      "version": "0.1.0",
+      "files": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/tfm/uptimerobot/README.md"
+        }
+      ]
     }
   ]
 }
