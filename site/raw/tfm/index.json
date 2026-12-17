@@ -152,7 +152,7 @@
     },
     {
       "name": "aws-waf",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "files": [
         {
           "name": "README.md",
