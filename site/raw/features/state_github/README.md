@@ -16,6 +16,24 @@ This repository stores the rendered Custom Resources (CRs) for GitHub-related cl
   - **`expander_branch_strategies.yaml`** - Expander branch strategies for component claims.
 - **Root directory** - Contains the rendered CR files (`.yaml`) generated from the claims repository.
 
+## Provider config names and upgrades
+
+The `defaults_*.yaml` files set `context.provider` and `context.backend` to
+`github-<org>` and `tfstate-<org>`, where `<org>` is the claim's GitHub
+organization. Those `FirestartrProviderConfig` resources must exist with
+exactly those names; if your customer name differs from the organization, edit
+the files after installing.
+
+> [!WARNING]
+> All files under `.config/` are **user managed**: they are written when the
+> feature is first installed and never updated afterwards. Upgrading the
+> feature does not change them in an existing `state-github` repository.
+>
+> When a new version supports a new claim kind (for example
+> `defaults_github_orgruleset.yaml` for `OrgRulesetClaim`), add its defaults
+> file to `.config/resources/` by hand, copying it from this feature's
+> templates and setting the provider config names your organization uses.
+
 ## Workflows Provided
 
 - **Auto-merge** (`auto-merge.yaml`) - Automatically merges hydration pull requests when the `AUTO_MERGE` control file is present.

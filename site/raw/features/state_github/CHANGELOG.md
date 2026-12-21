@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/prefapp/features/compare/state_github-v2.1.0...state_github-v2.1.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **state_github:** derive provider config names from org ([#1527](https://github.com/prefapp/features/issues/1527)) ([204b126](https://github.com/prefapp/features/commit/204b126d9806574895eaeb1c954b2adc9c2559c3))
+
 ## [2.1.0](https://github.com/prefapp/features/compare/state_github-v2.0.0...state_github-v2.1.0) (2026-11-27)
 
 
