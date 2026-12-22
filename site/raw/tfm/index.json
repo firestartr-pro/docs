@@ -42,7 +42,7 @@
     },
     {
       "name": "aws-eks",
-      "version": "1.7.1",
+      "version": "1.8.0",
       "files": [
         {
           "name": "README.md",

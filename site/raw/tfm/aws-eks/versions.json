@@ -1,5 +1,10 @@
 [
   {
+    "version": "1.8.0",
+    "date": "2026-12-22T12:47:53Z",
+    "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/tfm/aws-eks/1.8.0/README.md"
+  },
+  {
     "version": "1.7.1",
     "date": "2026-11-19T21:12:18Z",
     "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/tfm/aws-eks/1.7.1/README.md"
