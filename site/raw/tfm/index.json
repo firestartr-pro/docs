@@ -751,6 +751,16 @@
       ]
     },
     {
+      "name": "ovh-object-storage",
+      "version": "0.1.0",
+      "files": [
+        {
+          "name": "README.md",
+          "url": "https://raw.githubusercontent.com/firestartr-pro/docs/main/site/raw/tfm/ovh-object-storage/README.md"
+        }
+      ]
+    },
+    {
       "name": "ovh-postgresql",
       "version": "0.5.0",
       "files": [
