@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.0.0](https://github.com/prefapp/features/compare/state_repo_apps-v4.1.0...state_repo_apps-v5.0.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* update hydrate-orchestrator version on features that use it ([#1531](https://github.com/prefapp/features/issues/1531))
+
+### Features
+
+* update hydrate-orchestrator version on features that use it ([#1531](https://github.com/prefapp/features/issues/1531)) ([bfcbbf4](https://github.com/prefapp/features/commit/bfcbbf40891f1d00b29dedcc880788ab7a5ca829))
+
 ## [4.1.0](https://github.com/prefapp/features/compare/state_repo_apps-v4.0.0...state_repo_apps-v4.1.0) (2026-12-11)
 
 
