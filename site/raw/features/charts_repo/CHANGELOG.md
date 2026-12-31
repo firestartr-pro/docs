@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.2](https://github.com/prefapp/features/compare/charts_repo-v3.0.1...charts_repo-v3.0.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **charts_repo:** require GHCR to be registered in .firestartr ([8f7cd9c](https://github.com/prefapp/features/commit/8f7cd9c5d620a53586200fa883d9a29b05682e6c))
+
 ## [3.0.1](https://github.com/prefapp/features/compare/charts_repo-v3.0.0...charts_repo-v3.0.1) (2026-12-11)
 
 

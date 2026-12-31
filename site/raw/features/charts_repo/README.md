@@ -30,13 +30,12 @@ Builds and publishes a Helm chart as either a release or snapshot artifact.
 * **Main steps**:
 
   1. Checks out the charts repository and recursively updates dependencies using `helm dep up`.
-  2. When publishing to OCI, resolves the target registry and base path.
-  3. For registries configured through `.firestartr`, retrieves a token from a GitHub App and loads the shared registry metadata.
-  4. For `ghcr.io`, logs in directly with the workflow token (or optional explicit registry credentials).
-  5. Packages the chart, determines its name and version, then uploads it to **(a)** an OCI registry or **(b)** GitHub Pages, based on the `HELM_CHARTS_PUBLICATION_TYPE` variable.
-  6. When publishing to GitHub Pages, indexes the Helm repo and pushes to the configured branch and path.
+  2. When publishing to OCI, retrieves a token from a GitHub App, checks out `.firestartr`, and resolves the target registry's chart base path and `auth_strategy` from `.firestartr/docker_registries`. The registry must be registered there; otherwise the workflow fails.
+  3. Logs in to the registry with `auth-oci`, using the strategy declared in `.firestartr`.
+  4. Packages the chart, determines its name and version, then uploads it to **(a)** an OCI registry or **(b)** GitHub Pages, based on the `HELM_CHARTS_PUBLICATION_TYPE` variable.
+  5. When publishing to GitHub Pages, indexes the Helm repo and pushes to the configured branch and path.
 
-If you publish to `ghcr.io`, the workflow needs `packages: write` permission.
+If you publish to a registry declared with `auth_strategy: ghcr` and rely on the default `GITHUB_TOKEN` credentials, the workflow needs `packages: write` permission.
 
 ---
 
@@ -53,8 +52,8 @@ The following repository variables and secrets must be configured for artifact g
 | `DOCKER_REGISTRY_SNAPSHOTS` | oci | Registry for snapshots (can be same as releases) |
 | `HELM_CHARTS_ENABLE_OCI_ROLLING_MAJOR_TAGS` | Optional | Set to `true` to publish/update OCI rolling major tags such as `v1` for releases. Disabled by default. |
 | `FS_STATE_APP_ID` | oci | GitHub App ID for accessing `.firestartr` registry metadata |
-| `DOCKER_REGISTRY_RELEASES_USERNAME` | Optional | Releases registry username used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `ghcr.io` defaults to `github.actor` |
-| `DOCKER_REGISTRY_SNAPSHOTS_USERNAME` | Optional | Snapshots registry username used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `ghcr.io` defaults to `github.actor` |
+| `DOCKER_REGISTRY_RELEASES_USERNAME` | Optional | Releases registry username used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `auth_strategy: ghcr` defaults to `github.actor` |
+| `DOCKER_REGISTRY_SNAPSHOTS_USERNAME` | Optional | Snapshots registry username used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `auth_strategy: ghcr` defaults to `github.actor` |
 | `AZURE_CLIENT_ID` | Optional | Azure service principal for ACR authentication |
 | `AZURE_TENANT_ID` | Optional | Azure tenant ID |
 | `AZURE_SUBSCRIPTION_ID` | Optional | Azure subscription ID |
@@ -66,18 +65,33 @@ The following repository variables and secrets must be configured for artifact g
 | Secret | Required | Description |
 |--------|----------|-------------|
 | `FS_STATE_PEM_FILE` | oci | GitHub App private key for `.firestartr` access |
-| `DOCKER_REGISTRY_RELEASES_PASSWORD` | Optional | Releases registry password used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `ghcr.io` defaults to `GITHUB_TOKEN` |
-| `DOCKER_REGISTRY_SNAPSHOTS_PASSWORD` | Optional | Snapshots registry password used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `ghcr.io` defaults to `GITHUB_TOKEN` |
+| `DOCKER_REGISTRY_RELEASES_PASSWORD` | Optional | Releases registry password used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `auth_strategy: ghcr` defaults to `GITHUB_TOKEN` |
+| `DOCKER_REGISTRY_SNAPSHOTS_PASSWORD` | Optional | Snapshots registry password used for authentication in credentials-based registries (`auth_strategy: generic, dockerhub, ghcr`). For `auth_strategy: ghcr` defaults to `GITHUB_TOKEN` |
 
 ### Configuration Scenarios
 
-**For GitHub Container Registry (`ghcr.io`):**
+**For GitHub Container Registry (via `.firestartr`):**
 ```
 HELM_CHARTS_PUBLICATION_TYPE=oci
 DOCKER_REGISTRY_RELEASES=ghcr.io
 DOCKER_REGISTRY_SNAPSHOTS=ghcr.io
+FS_STATE_APP_ID=<github-app-id>
 ```
-No additional secrets needed—uses `GITHUB_TOKEN` by default.
+Secrets: `FS_STATE_PEM_FILE`
+
+Like any other OCI registry, `ghcr.io` must be declared in `.firestartr/docker_registries`, with `auth_strategy: ghcr`:
+```yaml
+name: ghcr
+registry: ghcr.io
+image_types:
+  - snapshots
+  - releases
+auth_strategy: ghcr
+base_paths:
+  services: "<org>/services"
+  charts: "<org>/charts"
+```
+Credentials default to `github.actor` / `GITHUB_TOKEN`. Set the `DOCKER_REGISTRY_*_USERNAME` variables and `DOCKER_REGISTRY_*_PASSWORD` secrets to override them, for example with a PAT when the `GITHUB_TOKEN` cannot write to the package.
 
 To publish moving OCI major aliases such as `v1`, also set:
 ```
@@ -121,7 +135,7 @@ base_paths:
   services: "services"
   charts: "charts"
 ```
-The username variables and password secrets are passed to `auth-oci`, which only uses them for credential-based strategies (`generic`, `dockerhub`, `ghcr`) and ignores them for OIDC ones. For non-`ghcr.io` registries there is no fallback to `github.actor` / `GITHUB_TOKEN`, so the GitHub token is never sent to a third-party registry.
+The username variables and password secrets are passed to `auth-oci`, which only uses them for credential-based strategies (`generic`, `dockerhub`, `ghcr`) and ignores them for OIDC ones. Only `ghcr.io` declared with `auth_strategy: ghcr` falls back to `github.actor` / `GITHUB_TOKEN`; other hosts using that strategy must provide explicit credentials, so the GitHub token is never sent to a third-party registry.
 
 ---
 
